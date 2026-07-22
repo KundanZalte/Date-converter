@@ -71,4 +71,4 @@ This Privacy Policy may be updated when the Extension's data practices change. T
 
 ## Contact
 
-For questions about this Privacy Policy or the Extension, contact the developer through the PayPal profile at [paypal.me/KundanZalte](https://paypal.me/KundanZalte).
+For questions about this Privacy Policy or the Extension, contact the developer at kzaltekk@gmail.com
