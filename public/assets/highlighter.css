@@ -1,0 +1,44 @@
+/**
+ * highlighter.css
+ * Styles for the inline <span> tokens the content script wraps around every
+ * detected timestamp. Loaded directly by manifest.json (content_scripts.css),
+ * so it is NOT processed by Vite -- keep it dependency-free, plain CSS.
+ */
+
+.ttz-token {
+  cursor: help;
+  border-bottom: 1px dashed rgba(55, 214, 196, 0.55);
+  border-radius: 2px;
+  transition: background-color 160ms ease;
+}
+
+.ttz-token:focus-visible {
+  outline: 2px solid #37d6c4;
+  outline-offset: 2px;
+}
+
+/* Applied only when the extension replaces the on-page text (Convert Page). */
+.ttz-token--replaced {
+  background-color: rgba(55, 214, 196, 0.12);
+}
+
+/* Brief highlight pulse played once, right after a conversion happens. */
+.ttz-token--pulse {
+  animation: ttz-pulse 1100ms ease-out;
+}
+
+@keyframes ttz-pulse {
+  0% {
+    background-color: rgba(255, 149, 92, 0.55);
+  }
+  100% {
+    background-color: rgba(55, 214, 196, 0.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ttz-token--pulse {
+    animation: none;
+    background-color: rgba(55, 214, 196, 0.12);
+  }
+}

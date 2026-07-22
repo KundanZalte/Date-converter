@@ -1,0 +1,21 @@
+{
+  "name": "date-converter-chrome-extension",
+  "version": "1.0.0",
+  "description": "A production-ready Chrome extension that automatically detects and converts timestamps on any webpage.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && vite build --config vite.content.config.ts",
+    "build:content": "vite build --config vite.content.config.ts",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.268",
+    "typescript": "^5.4.5",
+    "vite": "^5.2.11"
+  },
+  "dependencies": {
+    "date-fns": "^3.6.0",
+    "date-fns-tz": "^3.1.3"
+  }
+}

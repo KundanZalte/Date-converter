@@ -1,0 +1,108 @@
+/**
+ * tooltip.css
+ * Styles for the floating hover tooltip rendered by src/ui/tooltip.ts.
+ * Loaded directly by manifest.json (content_scripts.css), so it is NOT
+ * processed by Vite -- keep it dependency-free, plain CSS.
+ */
+
+.ttz-tooltip {
+  position: fixed;
+  z-index: 2147483647;
+  top: 0;
+  left: 0;
+  max-width: 280px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #12172b;
+  color: #f4f6fa;
+  font: 12px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(55, 214, 196, 0.25);
+  opacity: 0;
+  transform: translateY(4px) scale(0.98);
+  transition: opacity 140ms ease, transform 140ms ease;
+  pointer-events: auto;
+  will-change: transform, opacity;
+}
+
+.ttz-tooltip__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 5px;
+  color: #f4f6fa;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ttz-tooltip--light .ttz-tooltip__header {
+  color: #12172b;
+}
+
+.ttz-tooltip__header button {
+  border: 1px solid rgba(55, 214, 196, 0.4);
+  border-radius: 5px;
+  padding: 2px 6px;
+  background: rgba(55, 214, 196, 0.12);
+  color: #37d6c4;
+  font: inherit;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.ttz-tooltip--light .ttz-tooltip__header button {
+  color: #087e70;
+}
+
+.ttz-tooltip__header button:hover {
+  background: rgba(55, 214, 196, 0.24);
+}
+
+.ttz-tooltip--light {
+  background: #ffffff;
+  color: #12172b;
+  box-shadow: 0 8px 24px rgba(18, 23, 43, 0.18), 0 0 0 1px rgba(55, 214, 196, 0.35);
+}
+
+.ttz-tooltip--visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.ttz-tooltip__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 3px 0;
+}
+
+.ttz-tooltip__row + .ttz-tooltip__row {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ttz-tooltip--light .ttz-tooltip__row + .ttz-tooltip__row {
+  border-top-color: rgba(18, 23, 43, 0.08);
+}
+
+.ttz-tooltip__label {
+  color: #9aa4c2;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.ttz-tooltip--light .ttz-tooltip__label {
+  color: #5b6584;
+}
+
+.ttz-tooltip__value {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  word-break: break-word;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ttz-tooltip {
+    transition: opacity 1ms linear;
+    transform: none;
+  }
+}

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Universal Timezone Converter</title>
+    <link rel="stylesheet" href="./popup.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <header class="popup__header">
+        <span class="popup__mark" aria-hidden="true"></span>
+        <div>
+          <h1 class="popup__title">Timezone Converter</h1>
+          <p class="popup__subtitle" id="zone-subtitle">Detecting your timezone&hellip;</p>
+        </div>
+      </header>
+
+      <section class="popup__status" id="status-banner" role="status" hidden></section>
+
+      <section class="popup__actions">
+        <button type="button" class="btn btn--primary" id="convert-toggle" disabled>
+          <span id="convert-toggle-label">Convert Page</span>
+        </button>
+
+        <div class="switch-row">
+          <label class="switch-row__label" for="hover-toggle">
+            Hover Mode
+            <span class="switch-row__hint">Show details on hover, without changing the page</span>
+          </label>
+          <button
+            type="button"
+            role="switch"
+            aria-checked="false"
+            id="hover-toggle"
+            class="switch"
+            disabled
+          >
+            <span class="switch__thumb"></span>
+          </button>
+        </div>
+      </section>
+
+      <section class="quick-converter" aria-labelledby="quick-converter-title">
+        <div class="quick-converter__heading">
+          <div>
+            <h2 id="quick-converter-title">Quick converter</h2>
+            <p>Paste a timestamp to inspect it instantly.</p>
+          </div>
+          <span class="quick-converter__spark" aria-hidden="true">&#8599;</span>
+        </div>
+        <div class="quick-converter__input-row">
+          <input
+            type="text"
+            id="quick-input"
+            placeholder="e.g. 2026-07-22T14:30:00Z"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button type="button" class="quick-converter__button" id="quick-convert">Convert</button>
+        </div>
+        <p class="quick-converter__hint" id="quick-hint">Supports ISO, SQL, RFC, log, natural language, and Unix timestamps.</p>
+        <div class="quick-result" id="quick-result" hidden>
+          <div class="quick-result__header">
+            <span class="quick-result__format" id="quick-format"></span>
+            <button type="button" class="quick-result__copy" id="quick-copy">Copy all</button>
+          </div>
+          <dl class="quick-result__rows">
+            <div><dt>UTC</dt><dd id="quick-utc"></dd></div>
+            <div><dt id="quick-zone-label">Local</dt><dd id="quick-local"></dd></div>
+            <div><dt>Relative</dt><dd id="quick-relative"></dd></div>
+            <div><dt>Unix</dt><dd id="quick-unix"></dd></div>
+            <div><dt>ISO 8601</dt><dd id="quick-iso"></dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <footer class="popup__footer">
+        <span class="popup__count" id="timestamp-count" aria-live="polite"></span>
+        <div class="popup__footer-actions">
+          <button type="button" class="donate-btn" id="donate-link">
+            <span class="donate-btn__icon" aria-hidden="true">&#9749;</span>
+            <span>Buy me a coffee</span>
+          </button>
+          <button type="button" class="link-btn" id="settings-link">Settings</button>
+        </div>
+      </footer>
+    </main>
+    <script type="module" src="./popup.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Universal Timezone Converter — Settings</title>
+    <link rel="stylesheet" href="./options.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="page__header">
+        <span class="page__mark" aria-hidden="true"></span>
+        <div>
+          <h1>Timezone Converter Settings</h1>
+          <p class="page__subtitle">Choose how timestamps are detected, displayed, and converted.</p>
+        </div>
+      </header>
+
+      <div class="toast" id="toast" role="status" hidden>Saved</div>
+
+      <section class="card">
+        <h2>Timezone</h2>
+
+        <label class="field field--checkbox">
+          <input type="checkbox" id="use-browser-timezone" />
+          <span>Use my browser's timezone automatically</span>
+        </label>
+
+        <label class="field">
+          <span class="field__label">Preferred timezone</span>
+          <select id="preferred-timezone"></select>
+        </label>
+
+        <fieldset class="field">
+          <legend class="field__label">Time format</legend>
+          <label class="radio">
+            <input type="radio" name="date-format" value="24h" id="format-24h" />
+            24-hour (14:05)
+          </label>
+          <label class="radio">
+            <input type="radio" name="date-format" value="12h" id="format-12h" />
+            12-hour (2:05 PM)
+          </label>
+        </fieldset>
+      </section>
+
+      <section class="card">
+        <h2>Automatic conversion</h2>
+
+        <label class="field field--checkbox">
+          <input type="checkbox" id="auto-convert" />
+          <span>Automatically convert pages on sites in the whitelist below</span>
+        </label>
+
+        <div class="field">
+          <span class="field__label">Whitelisted sites</span>
+          <div class="chips" id="whitelist-chips"></div>
+          <div class="add-row">
+            <input type="text" id="whitelist-input" placeholder="e.g. mycompany.atlassian.net" />
+            <button type="button" class="btn btn--ghost" id="whitelist-add">Add</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Hover tooltip</h2>
+
+        <label class="field field--checkbox">
+          <input type="checkbox" id="tooltip-enabled" />
+          <span>Show a tooltip with time details on hover</span>
+        </label>
+
+        <label class="field field--checkbox">
+          <input type="checkbox" id="relative-time-enabled" />
+          <span>Include relative time in the tooltip ("2 hours ago")</span>
+        </label>
+
+        <label class="field field--checkbox">
+          <input type="checkbox" id="dark-tooltip" />
+          <span>Use dark tooltip theme</span>
+        </label>
+      </section>
+
+      <section class="card">
+        <h2>Appearance</h2>
+
+        <label class="field field--checkbox">
+          <input type="checkbox" id="highlight-enabled" />
+          <span>Briefly highlight converted timestamps</span>
+        </label>
+
+        <label class="field field--checkbox">
+          <input type="checkbox" id="animation-enabled" />
+          <span>Enable animations</span>
+        </label>
+      </section>
+    </main>
+    <script type="module" src="./options.ts"></script>
+  </body>
+</html>
